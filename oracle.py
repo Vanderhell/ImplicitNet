@@ -5,7 +5,7 @@ def mix(x):
     x^=x>>30; x=(x*0xbf58476d1ce4e5b9)&MASK64; x^=x>>27
     x=(x*0x94d049bb133111eb)&MASK64; return (x^(x>>31))&MASK64
 def map_(x,n,s):
-    if not valid(n): return None
+    if not valid(n) or not 0<=x<n: return None
     w=bits(n); z=mix(s); y=0
     for i in range(w):
         p=(i+((z>>4)&15))%w
@@ -13,7 +13,7 @@ def map_(x,n,s):
         if (x>>i)&1: y|=1<<p
     return (y^(z&0xffffffff))&(n-1)
 def unmap(y,n,s):
-    if not valid(n): return None
+    if not valid(n) or not 0<=y<n: return None
     w=bits(n); z=mix(s); y=(y^(z&0xffffffff))&(n-1); x=0
     for i in range(w):
         p=(i+((z>>4)&15))%w

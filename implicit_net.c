@@ -37,8 +37,8 @@ static uint32_t unmap_core(uint32_t y,uint32_t n,in_state s) {
     return x;
 }
 int in_init(in_state *s,uint32_t n,uint64_t seed) { if(s==0||!valid_n(n))return 0;*s=seed;return 1; }
-uint32_t in_map(uint32_t x,uint32_t n,in_state s) { return valid_n(n)?map_core(x,n,s):UINT32_MAX; }
-uint32_t in_unmap(uint32_t y,uint32_t n,in_state s) { return valid_n(n)?unmap_core(y,n,s):UINT32_MAX; }
+uint32_t in_map(uint32_t x,uint32_t n,in_state s) { return (valid_n(n)&&x<n)?map_core(x,n,s):UINT32_MAX; }
+uint32_t in_unmap(uint32_t y,uint32_t n,in_state s) { return (valid_n(n)&&y<n)?unmap_core(y,n,s):UINT32_MAX; }
 
 /* Compact layout for N=2^w, w>=3:
    c1: bits 0..1; m_i (i=2..w-1): bits 2i-2..2i-1;

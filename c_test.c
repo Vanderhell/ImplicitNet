@@ -41,6 +41,10 @@ int main(void) {
     const in_state fixed[] = {0u,1u,UINT64_MAX,UINT64_C(0xaaaaaaaaaaaaaaaa),UINT64_C(0x5555555555555555),UINT64_C(0x123456789abcdef0)};
     size_t i, j;
     for (i = 0u; i < sizeof(sizes)/sizeof(sizes[0]); ++i) {
+        if (in_map(sizes[i], sizes[i], 0u) != UINT32_MAX || in_unmap(sizes[i], sizes[i], 0u) != UINT32_MAX ||
+            in_map(UINT32_MAX, sizes[i], fixed[5]) != UINT32_MAX || in_unmap(UINT32_MAX, sizes[i], fixed[5]) != UINT32_MAX) return 6;
+    }
+    for (i = 0u; i < sizeof(sizes)/sizeof(sizes[0]); ++i) {
         for (j = 0u; j < sizeof(fixed)/sizeof(fixed[0]); ++j) if (check_state(sizes[i], fixed[j]) != 0) return 2;
         for (j = 0u; j < 64u; ++j) if (check_state(sizes[i], UINT64_C(1) << j) != 0 || check_state(sizes[i], ~(UINT64_C(1) << j)) != 0) return 3;
     }
