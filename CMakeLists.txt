@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(ImplicitNet VERSION 0.1.0 LANGUAGES C CXX)
+project(ImplicitNet VERSION 0.1.0 LANGUAGES C)
 
 option(IMPLICIT_NET_BUILD_TESTS "Build the invariant test executable" ON)
 
@@ -23,6 +23,8 @@ endif()
 if(IMPLICIT_NET_BUILD_TESTS)
     include(CTest)
     if(BUILD_TESTING)
+        enable_language(CXX)
+
         add_executable(implicit_net_c_test c_test.c)
         target_link_libraries(implicit_net_c_test PRIVATE implicit_net)
         target_compile_features(implicit_net_c_test PRIVATE c_std_17)
@@ -61,3 +63,4 @@ install(TARGETS implicit_net
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES implicit_net.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/ImplicitNet)
